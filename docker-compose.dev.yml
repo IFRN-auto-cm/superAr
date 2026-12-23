@@ -60,6 +60,15 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       DB_PORT: ${MYSQL_CONTAINER_PORT}
       HOST_DATABASE: ${HOST_DATABASE}
+
+      # autenticação (JWT + SUAP)
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_EXPIRACAO_MINUTOS: ${JWT_EXPIRACAO_MINUTOS:-480}
+      AUTH_MODO_DESENVOLVIMENTO: ${AUTH_MODO_DESENVOLVIMENTO:-false}
+      AUTH_DEV_SUAP_SEM_SENHA: ${AUTH_DEV_SUAP_SEM_SENHA:-false}
+      SUAP_URL: ${SUAP_URL:-https://suap.ifrn.edu.br}
+      SUAP_TOKEN_PATH: ${SUAP_TOKEN_PATH:-/api/token/pair}
+      SUAP_MEUS_DADOS_PATH: ${SUAP_MEUS_DADOS_PATH:-/api/rh/meus-dados/}
     depends_on:
       mysql:
         condition: service_healthy
