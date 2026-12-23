@@ -56,7 +56,8 @@ services:
       AUTH_DEV_SUAP_SEM_SENHA: "false"
       SUAP_URL: ${SUAP_URL:-https://suap.ifrn.edu.br}
       SUAP_TOKEN_PATH: ${SUAP_TOKEN_PATH:-/api/token/pair}
-      SUAP_MEUS_DADOS_PATH: ${SUAP_MEUS_DADOS_PATH:-/api/rh/meus-dados/}
+      SUAP_EU_PATH: ${SUAP_EU_PATH:-/api/rh/eu/}
+      SUAP_VINCULOS_PATH: ${SUAP_VINCULOS_PATH:-/api/rh/meus-vinculos/}
 
     # Não expõe 5000 para o host.
     # Apenas outros containers conseguem acessar.
