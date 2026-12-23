@@ -115,6 +115,10 @@ services:
       MQTT_TOPIC_AVAILABILITY: ${MQTT_TOPIC_AVAILABILITY}
       MQTT_USERNAME: ${MQTT_USERNAME}
       MQTT_PASSWORD: ${MQTT_PASSWORD}
+      # volta ao broker primário quando ele fica disponível (segundos)
+      MQTT_FAILBACK_SEGUNDOS: ${MQTT_FAILBACK_SEGUNDOS:-60}
+      # INFO mostra conexões, inscrições e trocas de broker
+      LOG_LEVEL: ${MQTT_LOG_LEVEL:-ERROR}
 
     depends_on:
       - api
