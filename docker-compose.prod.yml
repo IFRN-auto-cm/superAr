@@ -58,6 +58,9 @@ services:
       SUAP_TOKEN_PATH: ${SUAP_TOKEN_PATH:-/api/token/pair}
       SUAP_EU_PATH: ${SUAP_EU_PATH:-/api/rh/eu/}
       SUAP_VINCULOS_PATH: ${SUAP_VINCULOS_PATH:-/api/rh/meus-vinculos/}
+      # conta de serviço opcional para pesquisar pessoas no SUAP
+      SUAP_SERVICO_USUARIO: ${SUAP_SERVICO_USUARIO:-}
+      SUAP_SERVICO_SENHA: ${SUAP_SERVICO_SENHA:-}
 
     # Não expõe 5000 para o host.
     # Apenas outros containers conseguem acessar.
