@@ -1,0 +1,11 @@
+FROM nginx:1.27-alpine
+
+# openssl para gerar o certificado autoassinado de desenvolvimento
+RUN apk add --no-cache openssl
+
+COPY 10-certificado-dev.sh /docker-entrypoint.d/10-certificado-dev.sh
+RUN chmod +x /docker-entrypoint.d/10-certificado-dev.sh
+
+COPY nginx.dev.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80 443

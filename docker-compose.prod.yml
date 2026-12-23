@@ -132,8 +132,14 @@ services:
     container_name: superar-frontend
     restart: unless-stopped
 
+    # 80 apenas redireciona para HTTPS (443).
     ports:
       - "80:80"
+      - "443:443"
+
+    # Certificado do servidor: fullchain.pem e privkey.pem
+    volumes:
+      - ${TLS_CERT_DIR:-./certs}:/etc/nginx/certs:ro
 
     depends_on:
       - api

@@ -29,3 +29,7 @@ mqtt-service_backup/Dockerfile
 mqtt-service_backup/mqtt_service.py
 
 mqtt-service_backup/requirements.txt
+
+# certificados TLS (gerados ou instalados localmente)
+proxy/certs/
+certs/
